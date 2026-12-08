@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Trading Guides for Beginners: Basics, Risk Management and Journal – GoldCalc</title>
+<meta name="description" content="Free printable trading guides: a plain-English beginner's guide to gold and forex trading, a risk management cheat sheet and a trading journal template. Download as PDF.">
+<style>
+:root{--gold:#b45309;--gold2:#f59e0b;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;color:var(--gold);text-decoration:none}
+.logo span{color:var(--ink)}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--gold)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-size:1.8rem;margin:26px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:1.05rem;color:var(--gold)}
+.card p{margin:0;color:#4b5563;font-size:.9rem;flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--gold);color:#fff;text-decoration:none;font-size:.9rem}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fef3c7;color:var(--gold)}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin:22px 0;font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+.doc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.doc h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.doc .meta{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--mute);margin:4px 0 14px}
+.doc h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.05rem;color:var(--gold);margin:20px 0 4px}
+.doc p,.doc li{font-size:1rem}
+.doc ul,.doc ol{padding-left:22px}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.doc th,.doc td{border:1px solid #d1d5db;padding:7px 10px;text-align:left}
+.doc th{background:#fef3c7}
+.doc .j td{height:30px}
+.note{font-family:system-ui,sans-serif;font-size:.8rem;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;margin-top:18px}
+footer{color:var(--mute);font-size:.8rem;padding:10px 0 34px}
+footer a{color:var(--gold)}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  header,.intro,.cards,footer,.btn{display:none!important}
+  .doc{display:none;border:0;padding:0;margin:0;border-radius:0}
+  body[data-print="basics"] #basics,body[data-print="risk"] #risk,body[data-print="journal"] #journal{display:block}
+  .doc table,.doc li{break-inside:avoid}
+  .doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="/">Gold<span>Calc</span></a>
+  <nav><a href="/">Calculators</a><a href="/education.html">Guides</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Free trading guides</h1>
+    <p class="lead">Plain-English guides for beginners. Read them here, or press <b>Download PDF</b> and choose "Save as PDF" in the print window.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h2>Trading basics</h2><p>Pips, lots, spreads, leverage, margin and order types, explained simply.</p><div class="row"><a class="btn ghost" href="#basics">Read</a><button class="btn" type="button" onclick="dl('basics')">Download PDF</button></div></div>
+    <div class="card"><h2>Risk management cheat sheet</h2><p>Position sizing, risk-to-reward, drawdown recovery and a pre-trade checklist.</p><div class="row"><a class="btn ghost" href="#risk">Read</a><button class="btn" type="button" onclick="dl('risk')">Download PDF</button></div></div>
+    <div class="card"><h2>Trading journal</h2><p>A printable journal page and weekly review questions to help you learn from every trade.</p><div class="row"><a class="btn ghost" href="#journal">Read</a><button class="btn" type="button" onclick="dl('journal')">Download PDF</button></div></div>
+  </div>
+
+  <!-- GUIDE 1 -->
+  <article class="doc" id="basics">
+    <div class="top"><div><h2>Trading basics: a plain-English guide</h2><div class="meta">GoldCalc · Education only, not financial advice</div></div><button class="btn" type="button" onclick="dl('basics')">Download PDF</button></div>
+
+    <h3>What you are trading</h3>
+    <p>In forex you trade one currency against another, such as EURUSD. Gold is quoted in US dollars per ounce (XAUUSD). When you buy, you are betting the price will rise. When you sell, also called going short, you are betting it will fall. Most retail traders use leveraged products such as CFDs or spread bets, where you never own the asset itself.</p>
+
+    <h3>Reading a price</h3>
+    <p>Every instrument has two prices: the <b>bid</b>, where you can sell, and the <b>ask</b>, where you can buy. The gap between them is the <b>spread</b>, a cost you pay on every trade. For example, if gold shows a bid of 2650.00 and an ask of 2650.30, the spread is $0.30.</p>
+
+    <h3>Pips, points and lots</h3>
+    <p>A <b>pip</b> is a small unit of price movement. For most forex pairs it is 0.0001, and for JPY pairs it is 0.01. Brokers define it differently for gold, so check yours. A <b>lot</b> is trade size. One standard lot is 100,000 units of the first currency in forex, and usually 100 ounces in gold. A 0.01 lot is one hundredth of that. With 100 ounces per lot, a $1 move in gold is worth $100 per lot, or $1 per 0.01 lot.</p>
+
+    <h3>Leverage and margin</h3>
+    <p>Leverage lets you control a position much larger than your deposit. <b>Margin</b> is the deposit your broker holds while the trade is open. A $10,000 position at 1:100 leverage needs $100 of margin. Leverage magnifies losses as well as gains. If your account value falls too low, the broker may close your trades automatically, which is called a stop-out.</p>
+
+    <h3>Order types</h3>
+    <ul>
+      <li><b>Market order:</b> trades immediately at the current price.</li>
+      <li><b>Limit order:</b> waits for a better price, such as buying below the current price.</li>
+      <li><b>Stop order:</b> triggers when price reaches a level beyond the current price, often used to enter a breakout.</li>
+      <li><b>Stop loss:</b> closes a trade to cap your loss.</li>
+      <li><b>Take profit:</b> closes a trade when it reaches your target.</li>
+    </ul>
+    <p>In fast markets, such as around major news, orders can fill at a worse price than you asked for. This is called slippage.</p>
+
+    <h3>Before your first trade</h3>
+    <ol>
+      <li>Practise on a demo account for several weeks.</li>
+      <li>Decide your risk per trade before you enter, commonly 0.5% to 1% of your balance.</li>
+      <li>Always set a stop loss.</li>
+      <li>Keep a trading journal.</li>
+      <li>If you are in the UK, check that your broker is authorised by the FCA on the Financial Services Register at register.fca.org.uk.</li>
+    </ol>
+
+    <div class="note"><b>Risk warning:</b> Trading leveraged products carries a high risk of losing money quickly. UK providers must show the share of retail accounts that lose money, and for most it is a large majority. This guide is for education only and is not financial advice.</div>
+  </article>
+
+  <!-- GUIDE 2 -->
+  <article class="doc" id="risk">
+    <div class="top"><div><h2>Risk management cheat sheet</h2><div class="meta">GoldCalc · Education only, not financial advice</div></div><button class="btn" type="button" onclick="dl('risk')">Download PDF</button></div>
+
+    <h3>1. Decide your risk first</h3>
+    <p>Many traders risk 0.5% to 1% of their balance on a single trade. Work out the lot size from the stop, not the other way round.</p>
+    <p><b>Lot size = (balance × risk %) ÷ (stop distance × value per unit per lot)</b></p>
+    <p>Example for gold: a $1,000 account risking 1% is $10. With a $2 stop and 100 ounces per lot, lot size = 10 ÷ (2 × 100) = 0.05 lots.</p>
+
+    <h3>2. Risk-to-reward and the win rate you need</h3>
+    <table>
+      <tr><th>Risk : Reward</th><th>Break-even win rate (before costs)</th></tr>
+      <tr><td>1 : 1</td><td>50%</td></tr>
+      <tr><td>1 : 1.5</td><td>40%</td></tr>
+      <tr><td>1 : 2</td><td>33%</td></tr>
+      <tr><td>1 : 3</td><td>25%</td></tr>
+    </table>
+    <p>Spread and commission raise these numbers.</p>
+
+    <h3>3. Why losses are hard to recover</h3>
+    <table>
+      <tr><th>Loss</th><th>Gain needed to get back to even</th></tr>
+      <tr><td>10%</td><td>11.1%</td></tr>
+      <tr><td>20%</td><td>25%</td></tr>
+      <tr><td>30%</td><td>42.9%</td></tr>
+      <tr><td>50%</td><td>100%</td></tr>
+    </table>
+
+    <h3>4. Set limits</h3>
+    <ul>
+      <li>Stop trading for the day after losing a set amount, such as 2% to 3% of your balance.</li>
+      <li>Stop after a fixed number of losing trades in a row, such as three.</li>
+      <li>Never move a stop loss further away from your entry.</li>
+    </ul>
+
+    <h3>5. Watch your costs</h3>
+    <p>A $0.30 spread on a $2 stop already uses 15% of your risk before the trade moves. Tight stops combined with wide spreads are expensive.</p>
+
+    <h3>6. Pre-trade checklist</h3>
+    <ul style="list-style:none;padding-left:0">
+      <li>☐ I know my entry, stop and target before I click.</li>
+      <li>☐ My risk is within my limit (for example 1%).</li>
+      <li>☐ My risk-to-reward is at least 1 : 1.5.</li>
+      <li>☐ The spread is normal.</li>
+      <li>☐ No major news in the next 15 minutes.</li>
+      <li>☐ I am calm and following my plan, not chasing a loss.</li>
+    </ul>
+
+    <div class="note"><b>Risk warning:</b> No risk rule removes the possibility of loss. This sheet is for education only and is not financial advice.</div>
+  </article>
+
+  <!-- GUIDE 3 -->
+  <article class="doc" id="journal">
+    <div class="top"><div><h2>Trading journal</h2><div class="meta">GoldCalc · Print this page and fill it in by hand</div></div><button class="btn" type="button" onclick="dl('journal')">Download PDF</button></div>
+
+    <p>Writing down every trade is the quickest way to find out what is working. Fill in a row straight after each trade.</p>
+
+    <table class="j">
+      <tr><th>Date</th><th>Pair</th><th>Buy / Sell</th><th>Entry</th><th>Stop</th><th>Target</th><th>Result</th><th>Followed plan? Y / N</th></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+
+    <h3>Weekly review</h3>
+    <ol>
+      <li>How many trades did I take, and how many followed my plan?</li>
+      <li>What was my best decision this week, and why?</li>
+      <li>What was my worst decision, and what will I do differently?</li>
+      <li>Did costs (spread and commission) eat into my results?</li>
+      <li>Which time of day or setup worked best?</li>
+    </ol>
+    <p>Notes:</p>
+    <p>_______________________________________________________________</p>
+    <p>_______________________________________________________________</p>
+
+    <div class="note"><b>Risk warning:</b> Trading carries a high risk of loss. This template is for education only and is not financial advice.</div>
+  </article>
+
+  <footer>© GoldCalc. For information and education only. <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms and Risk Warning</a> · <a href="mailto:drakbar.uob@gmail.com">Contact</a></footer>
+</div>
+
+<script>
+const TITLES={basics:'GoldCalc-Trading-Basics',risk:'GoldCalc-Risk-Management-Cheat-Sheet',journal:'GoldCalc-Trading-Journal'};
+let oldTitle=document.title;
+function dl(id){
+  document.body.setAttribute('data-print',id);
+  oldTitle=document.title;
+  document.title=TITLES[id];
+  window.print();
+}
+window.onafterprint=()=>{document.body.removeAttribute('data-print');document.title=oldTitle};
+</script>
+</body>
+</html>
