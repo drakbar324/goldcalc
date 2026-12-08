@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold and Forex Calculators: Lot Size, Pip Value, Margin and Risk – GoldCalc</title>
+<meta name="description" content="Free gold and forex trading calculators: lot size, pip value, margin, profit and loss with spread, risk-to-reward, expectancy and drawdown recovery.">
+<style>
+:root{--gold:#b45309;--gold2:#f59e0b;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--gold)}
+.logo span{color:var(--ink)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h1{font-size:1.7rem;margin:24px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--gold)}
+label{display:block;font-size:.8rem;color:var(--mute);margin:9px 0 3px}
+input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+input:focus,select:focus{outline:2px solid var(--gold2);outline-offset:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:14px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.res b{font-size:1.05rem}
+.big{font-size:1.25rem;color:var(--gold)}
+.warn{color:#b91c1c;font-size:.85rem;margin-top:8px;min-height:1em}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:20px 0}
+.guide h2{margin-top:0;font-size:1.2rem;color:var(--gold)}
+.guide code{background:#f3f4f6;padding:2px 6px;border-radius:5px}
+footer{color:var(--mute);font-size:.8rem;padding:10px 0 34px}
+.risk{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:10px;padding:10px 14px;font-size:.85rem;margin:14px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Gold<span>Calc</span></div></div></header>
+
+<div class="wrap">
+  <h1>Gold &amp; Forex Trading Calculators</h1>
+  <p class="lead">Work out your lot size, pip value, margin, profit or loss and risk-to-reward before you place a trade. Free, instant, and nothing you type leaves your browser.</p>
+
+  <div class="grid">
+    <!-- Lot size -->
+    <div class="card">
+      <h2>1. Lot size for your risk</h2>
+      <div class="two">
+        <div><label for="bal">Account balance ($)</label><input id="bal" type="number" min="0" value="1000"></div>
+        <div><label for="rp">Risk per trade (%)</label><input id="rp" type="number" min="0" step="0.1" value="1"></div>
+        <div><label for="sd">Stop loss distance ($ in price)</label><input id="sd" type="number" min="0" step="0.1" value="2"></div>
+        <div><label for="cs1">Contract size (oz per lot)</label><input id="cs1" type="number" min="1" value="100"></div>
+      </div>
+      <div class="res">
+        <div><span>Amount at risk</span><b id="r1a">-</b></div>
+        <div><span>Lot size</span><b class="big" id="r1b">-</b></div>
+        <div><span>Ounces traded</span><b id="r1c">-</b></div>
+      </div>
+      <div class="warn" id="w1"></div>
+    </div>
+
+    <!-- Profit / loss -->
+    <div class="card">
+      <h2>2. Profit and loss</h2>
+      <div class="two">
+        <div><label for="dir">Direction</label><select id="dir"><option value="1">Buy</option><option value="-1">Sell</option></select></div>
+        <div><label for="lots">Lots</label><input id="lots" type="number" min="0" step="0.01" value="0.05"></div>
+        <div><label for="en">Entry price</label><input id="en" type="number" step="0.01" value="2650"></div>
+        <div><label for="ex">Exit price</label><input id="ex" type="number" step="0.01" value="2653"></div>
+        <div><label for="sp">Spread ($ in price)</label><input id="sp" type="number" min="0" step="0.01" value="0.30"></div>
+        <div><label for="cm">Commission ($ per lot)</label><input id="cm" type="number" min="0" step="0.1" value="0"></div>
+      </div>
+      <div class="two"><div><label for="cs2">Contract size (oz per lot)</label><input id="cs2" type="number" min="1" value="100"></div><div></div></div>
+      <div class="res">
+        <div><span>Gross result</span><b id="r2a">-</b></div>
+        <div><span>Spread + commission</span><b id="r2b">-</b></div>
+        <div><span>Net result</span><b class="big" id="r2c">-</b></div>
+      </div>
+    </div>
+
+    <!-- Risk reward -->
+    <div class="card">
+      <h2>3. Risk-to-reward</h2>
+      <div class="two">
+        <div><label for="e3">Entry price</label><input id="e3" type="number" step="0.01" value="2650"></div>
+        <div><label for="s3">Stop loss price</label><input id="s3" type="number" step="0.01" value="2648"></div>
+        <div><label for="t3">Take profit price</label><input id="t3" type="number" step="0.01" value="2654"></div>
+        <div></div>
+      </div>
+      <div class="res">
+        <div><span>Risk (price distance)</span><b id="r3a">-</b></div>
+        <div><span>Reward (price distance)</span><b id="r3b">-</b></div>
+        <div><span>Risk : Reward</span><b class="big" id="r3c">-</b></div>
+        <div><span>Break-even win rate</span><b id="r3d">-</b></div>
+      </div>
+      <div class="warn" id="w3"></div>
+    </div>
+
+    <!-- Forex lot size and pip value -->
+    <div class="card">
+      <h2>4. Forex lot size and pip value</h2>
+      <div class="two">
+        <div><label for="fb">Account balance ($)</label><input id="fb" type="number" min="0" value="1000"></div>
+        <div><label for="fr">Risk per trade (%)</label><input id="fr" type="number" min="0" step="0.1" value="1"></div>
+        <div><label for="fs">Stop loss (pips)</label><input id="fs" type="number" min="0" step="0.1" value="20"></div>
+        <div><label for="fps">Pip size</label><select id="fps"><option value="0.0001">0.0001 (most pairs)</option><option value="0.01">0.01 (JPY pairs)</option></select></div>
+      </div>
+      <label for="fty">Pair type (account in USD)</label>
+      <select id="fty"><option value="q">USD is the second currency (EURUSD, GBPUSD)</option><option value="b">USD is the first currency (USDJPY, USDCAD)</option><option value="x">Cross pair (EURGBP, GBPJPY)</option></select>
+      <label for="fpr">Current price of the pair</label>
+      <input id="fpr" type="number" step="0.00001" value="1.1000">
+      <div id="fxw" style="display:none"><label for="fx">USD value of 1 unit of the pair's second currency</label><input id="fx" type="number" step="0.00001" value="1.25"></div>
+      <div class="res">
+        <div><span>Pip value per 1 standard lot</span><b id="r4a">-</b></div>
+        <div><span>Amount at risk</span><b id="r4b">-</b></div>
+        <div><span>Lot size</span><b class="big" id="r4c">-</b></div>
+      </div>
+      <div class="warn" id="w4"></div>
+    </div>
+
+    <!-- Margin -->
+    <div class="card">
+      <h2>5. Margin required</h2>
+      <label for="mi">Instrument (account in USD)</label>
+      <select id="mi"><option value="g">Gold (XAUUSD, 100 oz per lot)</option><option value="q">Forex, USD second (EURUSD, GBPUSD)</option><option value="b">Forex, USD first (USDJPY, USDCAD)</option></select>
+      <div class="two">
+        <div><label for="ml">Lots</label><input id="ml" type="number" min="0" step="0.01" value="0.05"></div>
+        <div><label for="mp">Price</label><input id="mp" type="number" min="0" step="0.00001" value="2650"></div>
+        <div><label for="mv">Leverage (1 : x)</label><input id="mv" type="number" min="1" value="100"></div>
+        <div></div>
+      </div>
+      <div class="res">
+        <div><span>Position value</span><b id="r5a">-</b></div>
+        <div><span>Margin required</span><b class="big" id="r5b">-</b></div>
+      </div>
+    </div>
+
+    <!-- Drawdown recovery -->
+    <div class="card">
+      <h2>6. Drawdown recovery</h2>
+      <label for="dd">Account loss so far (%)</label>
+      <input id="dd" type="number" min="0" max="99" step="0.1" value="20">
+      <div class="res">
+        <div><span>Gain needed to get back to even</span><b class="big" id="r6a">-</b></div>
+      </div>
+      <p style="font-size:.85rem;color:#6b7280;margin:10px 0 0">Losses are harder to recover than they look: a 50% loss needs a 100% gain.</p>
+    </div>
+
+    <!-- Expectancy -->
+    <div class="card">
+      <h2>7. Expectancy per trade</h2>
+      <div class="two">
+        <div><label for="xw">Win rate (%)</label><input id="xw" type="number" min="0" max="100" step="0.1" value="45"></div>
+        <div><label for="xr">Average win ÷ average loss</label><input id="xr" type="number" min="0" step="0.1" value="2"></div>
+      </div>
+      <div class="res">
+        <div><span>Expectancy</span><b class="big" id="r7a">-</b></div>
+        <div><span>Per $100 risked</span><b id="r7b">-</b></div>
+      </div>
+      <p style="font-size:.85rem;color:#6b7280;margin:10px 0 0">A positive number means the system makes money on average before costs. Spread and commission reduce it.</p>
+    </div>
+  </div>
+
+  <div class="risk"><b>Risk warning:</b> Trading gold or forex with leverage (CFDs, spread betting or futures) carries a high risk of losing money quickly. These calculators are for education only and are not financial advice. Contract sizes and costs differ between brokers, so check yours.</div>
+
+  <div class="guide">
+    <h2>How to calculate lot size for gold</h2>
+    <p>Most brokers define 1 standard lot of gold as 100 ounces, so a $1 move in price changes your result by $100 per lot. The formula is:</p>
+    <p><code>Lot size = (balance × risk %) ÷ (stop distance in $ × ounces per lot)</code></p>
+    <p><b>Example:</b> with a $1,000 account risking 1%, you risk $10. If your stop is $2 away, lot size = 10 ÷ (2 × 100) = <b>0.05 lots</b>.</p>
+    <h3>Why the break-even win rate matters</h3>
+    <p>With a 1:2 risk-to-reward, you only need to win about 33% of trades to break even before costs. The spread and commission raise that number, which is why tight stops on a wide spread are expensive. Use calculator 2 to see what the spread costs you on every trade.</p>
+    <h3>Pip value and lot size in forex</h3>
+    <p>One pip is usually 0.0001 (0.01 for JPY pairs). For a pair where USD is the second currency, such as EURUSD, 1 pip on 1 standard lot (100,000 units) is worth $10. Where USD is the first currency, such as USDJPY, divide by the price: <code>pip value = pip size × 100,000 ÷ price</code>. Then:</p>
+    <p><code>Lot size = amount at risk ÷ (stop loss in pips × pip value per lot)</code></p>
+    <h3>Margin</h3>
+    <p>Margin is the deposit your broker holds while a trade is open: <code>margin = position value ÷ leverage</code>. Higher leverage lowers the margin but does not lower your risk.</p>
+    <h3>Simple risk rules</h3>
+    <p>Many traders risk 0.5% to 1% per trade, always set a stop loss before entering, and stop for the day after a set loss limit. No calculator can remove the risk of losing money.</p>
+  </div>
+
+  <footer>© GoldCalc. For information and education only. Calculations run in your browser and are not stored.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>parseFloat($(id).value);
+const usd=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v);
+const ok=v=>Number.isFinite(v);
+
+function calc1(){
+  const bal=n('bal'),rp=n('rp'),sd=n('sd'),cs=n('cs1');
+  if(![bal,rp,sd,cs].every(ok)||sd<=0||cs<=0){['r1a','r1b','r1c'].forEach(i=>$(i).textContent='-');$('w1').textContent='';return}
+  const risk=bal*rp/100;
+  const lots=risk/(sd*cs);
+  const rounded=Math.floor(lots*100)/100;
+  $('r1a').textContent=usd(risk);
+  $('r1b').textContent=(rounded>0?rounded.toFixed(2):'under 0.01')+' lots';
+  $('r1c').textContent=(rounded*cs).toFixed(1)+' oz';
+  $('w1').textContent=rounded<=0?'Your risk is too small for the minimum 0.01 lot at this stop distance.':'';
+}
+function calc2(){
+  const d=n('dir'),lots=n('lots'),en=n('en'),ex=n('ex'),sp=n('sp')||0,cm=n('cm')||0,cs=n('cs2');
+  if(![d,lots,en,ex,cs].every(ok)){['r2a','r2b','r2c'].forEach(i=>$(i).textContent='-');return}
+  const gross=(ex-en)*d*lots*cs;
+  const cost=sp*lots*cs+cm*lots;
+  const net=gross-cost;
+  $('r2a').textContent=usd(gross);
+  $('r2b').textContent=usd(-cost);
+  $('r2c').textContent=usd(net);
+  $('r2c').style.color=net>=0?'#047857':'#b91c1c';
+}
+function calc3(){
+  const e=n('e3'),s=n('s3'),t=n('t3');
+  if(![e,s,t].every(ok)){['r3a','r3b','r3c','r3d'].forEach(i=>$(i).textContent='-');$('w3').textContent='';return}
+  const risk=Math.abs(e-s),reward=Math.abs(t-e);
+  if(risk===0){['r3a','r3b','r3c','r3d'].forEach(i=>$(i).textContent='-');$('w3').textContent='Stop loss cannot equal entry.';return}
+  $('r3a').textContent='$'+risk.toFixed(2);
+  $('r3b').textContent='$'+reward.toFixed(2);
+  $('r3c').textContent='1 : '+(reward/risk).toFixed(2);
+  $('r3d').textContent=(risk/(risk+reward)*100).toFixed(1)+'%';
+  $('w3').textContent=((t-e)*(e-s)<=0)?'Check your levels: stop and target should be on opposite sides of entry.':'';
+}
+function dash(ids){ids.forEach(i=>$(i).textContent='-')}
+function calc4(){
+  const bal=n('fb'),rp=n('fr'),sp=n('fs'),ps=n('fps'),pr=n('fpr'),ty=$('fty').value,fx=n('fx');
+  $('fxw').style.display=ty==='x'?'block':'none';
+  $('w4').textContent='';
+  if(![bal,rp,sp,ps].every(ok)||sp<=0){dash(['r4a','r4b','r4c']);return}
+  let pv;
+  if(ty==='q')pv=ps*100000;
+  else if(ty==='b'){if(!ok(pr)||pr<=0){dash(['r4a','r4b','r4c']);return}pv=ps*100000/pr}
+  else{if(!ok(fx)||fx<=0){dash(['r4a','r4b','r4c']);return}pv=ps*100000*fx}
+  const risk=bal*rp/100;
+  const lots=Math.floor(risk/(sp*pv)*100)/100;
+  $('r4a').textContent=usd(pv);
+  $('r4b').textContent=usd(risk);
+  $('r4c').textContent=(lots>0?lots.toFixed(2):'under 0.01')+' lots';
+  if(lots<=0)$('w4').textContent='Your risk is too small for the minimum 0.01 lot at this stop.';
+}
+function calc5(){
+  const t=$('mi').value,l=n('ml'),p=n('mp'),lev=n('mv');
+  if(![l,p,lev].every(ok)||lev<=0){dash(['r5a','r5b']);return}
+  let val;
+  if(t==='g')val=l*100*p;
+  else if(t==='q')val=l*100000*p;
+  else val=l*100000;
+  $('r5a').textContent=usd(val);
+  $('r5b').textContent=usd(val/lev);
+}
+function calc6(){
+  const d=n('dd');
+  if(!ok(d)||d<0||d>=100){dash(['r6a']);return}
+  $('r6a').textContent=((1/(1-d/100)-1)*100).toFixed(1)+'%';
+}
+function calc7(){
+  const w=n('xw')/100,r=n('xr');
+  if(!ok(w)||!ok(r)||w<0||w>1||r<0){dash(['r7a','r7b']);return}
+  const e=w*r-(1-w);
+  $('r7a').textContent=(e>=0?'+':'')+e.toFixed(2)+' R per trade';
+  $('r7b').textContent=(e>=0?'+':'-')+usd(Math.abs(e*100));
+  $('r7a').style.color=e>=0?'#047857':'#b91c1c';
+}
+function all(){calc1();calc2();calc3();calc4();calc5();calc6();calc7()}
+document.addEventListener('input',all);
+all();
+</script>
+</body>
+</html>
